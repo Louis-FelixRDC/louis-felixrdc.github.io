@@ -20,4 +20,4 @@ Use Node.js 22 or newer. From the project directory, run `npm ci` and `npm start
 
 ## Design and media
 
-The illustrations are original pixel art made for this portfolio. Screens from Find Others were captured by its Compose tests. The one-minute Relic Rush clip shows a complete run with a WebVTT commentary track. See [the game credits](https://github.com/Louis-FelixRDC/relic-rush#credits) for the assets in the recording. DM Sans and IBM Plex Mono are served locally with their license files. I used AI assistance for the portfolio design, code, illustrations, copy and browser checks.
+The illustrations are original pixel art made for this portfolio. The 30-second Find Others walkthrough uses real Compose test captures and fictional players. The one-minute Relic Rush clip shows a complete run with a WebVTT commentary track. See [the game credits](https://github.com/Louis-FelixRDC/relic-rush#credits) for the assets in the recording. DM Sans and IBM Plex Mono are served locally with their license files. I used AI assistance for the portfolio design, code, illustrations, copy and browser checks.

@@ -24,7 +24,9 @@ for (const trigger of document.querySelectorAll('[data-open]')) {
   });
 }
 for (const dialog of document.querySelectorAll('dialog')) {
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  for (const button of dialog.querySelectorAll('.close,[data-back]')) {
+    button.addEventListener('click', () => dialog.close());
+  }
   dialog.addEventListener('click', event => {
     const rect = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right ||
