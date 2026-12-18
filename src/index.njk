@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Louis-Félix Rodrigue-Del Castillo — Software portfolio</title>
+  <meta name="description" content="Play Relic Rush, search the Find Others directory and explore my Ctrl+Eat user service. Selected software projects by Louis-Félix Rodrigue-Del Castillo.">
+  <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(localStorage.getItem('lf-theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+{% macro icon(name) %}<svg class="icon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#{{name}}"/></svg>{% endmacro %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M8 21v-3c-3.5 1-4-2-6-2m14 5v-3.1c0-1.2-.4-1.7-1-2.2 3.5-.4 6-2 6-6 0-1.4-.5-2.6-1.5-3.5.2-.8.4-2.1-.3-3.6-1.9-.1-3.3.8-4.3 1.4a14 14 0 0 0-5.8 0c-1-.6-2.4-1.5-4.3-1.4-.7 1.5-.5 2.8-.3 3.6C3.5 7.1 3 8.3 3 9.7c0 4 2.5 5.6 6 6-.6.5-1 1-1 2.2"/></symbol>
+</defs></svg>
+<a href="#projects" class="skip">Skip to projects</a>
+<header class="wrap">
+ <a href="#top" class="brand"><img width="36" height="36" src="media/mark.svg" alt="">Louis-Félix <span>Rodrigue-Del Castillo</span></a>
+ <nav aria-label="Main">
+   <a href="#projects">Projects</a><a href="#about">About</a>
+   <a href="https://github.com/Louis-FelixRDC" class="profile">GitHub {{icon("external")}}</a>
+   <button type="button" class="theme" aria-label="Switch to dark mode">{{icon("moon")}}{{icon("sun")}}</button>
+ </nav>
+</header>
+<main class="wrap">
+ <section class="intro" aria-labelledby="hello">
+  <div>
+   <p class="eyebrow"><span class="spark" aria-hidden="true"></span> Computer science student</p>
+   <h1 id="hello">Hi, I’m <em>Félix.</em></h1>
+   <p class="lead">I build games, apps, and web services. I like the little decisions that change how software feels, right down to the timing of a dodge.</p>
+   <div class="actions"><a href="#projects" class="button">View projects {{icon("down")}}</a>
+     <button class="link watch" data-open="rush">{{icon("play")}} Watch game demo</button></div>
+  </div>
+  <div class="art"><img src="media/desk.svg" width="570" height="375" alt="Pixel art of a smiling desktop computer next to a plant and a steaming orange mug."><span class="blink"></span></div>
+ </section>
+ <section id="projects" aria-labelledby="work-title">
+  <div class="section-title"><h2 id="work-title">Selected projects</h2><div class="rule"></div><span class="year">2026</span></div>
+  <div class="cards">
+   {% for p in projects %}
+   <article class="card {{p.id}}">
+    <button class="picture" data-open="{{p.id}}" aria-label="{{p.button}} for {{p.name}}">
+      <img src="media/{{p.icon}}.svg" width="208" height="152" alt="">
+    </button>
+    <div class="body">
+     <p class="field">{{p.field}}</p>
+     <h3>{{p.name}}</h3>
+     <p>{{p.text}}</p>
+     <p class="stack">{{p.tech}}</p>
+     <div class="card-actions">
+      <button data-open="{{p.id}}" class="link">{{p.button}} {{icon('arrow')}}</button>
+      <a class="source" href="https://github.com/Louis-FelixRDC/{{p.repo}}" aria-label="View {{p.name}} source on GitHub">GitHub {{icon("external")}}</a>
+     </div>
+    </div>
+   </article>
+   {% endfor %}
+  </div>
+ </section>
+ <section id="about" class="about" aria-labelledby="bio">
+   <div><h2 id="bio">About me</h2><a class="link" href="https://github.com/Louis-FelixRDC">{{icon("github")}} @Louis-FelixRDC {{icon("external")}}</a></div>
+   <div><p>I’m Louis-Félix Rodrigue-Del Castillo, a computer science student interested in game development and interface design. Outside class, I explore 3D modeling in Blender and work on game interfaces in Roblox Studio.</p>
+   <p>That interest carries over to my apps. In Find Others, I wanted a player’s profile to stay easy to read on a phone and a desktop. I tested the layout at different window sizes and text scales, then checked that the same actions worked with a keyboard or a pointer.</p>
+   <p>I use JavaScript for games, Kotlin for shared interfaces, and C# for APIs. My project READMEs describe how I worked with AI tools and what I tested.</p></div>
+ </section>
+</main>
+<footer class="wrap"><span>© 2026 Louis-Félix Rodrigue-Del Castillo</span><a href="#top">Back to top {{icon('down')}}</a></footer>
+
+<dialog id="rush" aria-labelledby="rush-title">
+ <div class="modalhead"><h2 id="rush-title">Relic Rush</h2><button class="close" aria-label="Close gameplay">{{icon('x')}}</button></div>
+ <p>A dash lasts 150 milliseconds. Time it well and you can pass through a shot. Miss the timing and you have a full second to find cover before you can dash again.</p>
+ <video controls playsinline preload="none" poster="media/cover.png" aria-label="Relic Rush, one-minute recorded playthrough">
+  <source src="media/run.mp4" type="video/mp4">
+  <track src="media/pitch.vtt" kind="captions" label="English commentary" srclang="en" default>
+ </video>
+ <p class="fine">One-minute run with on-screen commentary. To play, use Enter to start, WASD or arrows to move, and Space to dash.</p>
+ <div class="actions"><a class="button" href="https://louis-felixrdc.github.io/relic-rush/">Play the game {{icon("external")}}</a><a href="https://github.com/Louis-FelixRDC/relic-rush" class="link">Source code {{icon('external')}}</a></div>
+</dialog>
+<dialog id="find" aria-labelledby="find-title">
+ <div class="modalhead"><h2 id="find-title">Find Others</h2><button class="close" aria-label="Close directory">{{icon('x')}}</button></div>
+ <p>Try the search with sample profiles. Type <strong>PC support</strong> to match a platform and a play style together. Remove a player and undo the change to see how duplicate names behave.</p>
+ <div class="example">
+  <label for="search">Search players</label>
+  <div class="toolbar"><input id="search" type="search" placeholder="Try PC support"><button id="reset">Reset</button></div>
+  <div id="results"></div>
+  <div class="undo"><span id="count" role="status"></span><button id="undo" hidden>Undo removal</button></div>
+ </div>
+ <p class="fine">This browser example uses fictional players. The original Kotlin app keeps profiles for the current session. All 22 desktop and 17 Android host tests passed.</p>
+ <details><summary>Compare the two app layouts</summary><div class="screens"><img loading="lazy" src="media/narrow.png" alt="The narrow Compose layout with bottom navigation"><img loading="lazy" src="media/wide.png" alt="The wide layout uses a side navigation rail"></div></details>
+ <a class="link" href="https://github.com/Louis-FelixRDC/find-others">View Kotlin source {{icon('external')}}</a>
+</dialog>
+<dialog id="eat" aria-labelledby="eat-title">
+ <div class="modalhead"><h2 id="eat-title">Ctrl+Eat</h2><button class="close" aria-label="Close API example">{{icon('x')}}</button></div>
+ <p>Two people can use the same device. How does the app keep their goals separate? Try saving a value, switching profiles, and coming back.</p>
+ <div class="example">
+  <form id="goal-form">
+   <div class="pair"><div><label for="person">Demo account</label><select id="person"><option>Alex</option><option>Robin</option></select></div>
+   <div><label for="goal">Daily goal (kcal)</label><input inputmode="numeric" id="goal" type="text" maxlength="10" autocomplete="off"></div><button>Save</button></div>
+   <pre aria-live="polite" id="response"></pre>
+  </form>
+  <p id="explain"></p>
+ </div>
+ <p class="fine">Local simulation with fictional accounts. The actual .NET service takes identity from the validated sign-in token. It checks read and write permissions separately and stores each goal in SQLite.</p>
+ <div class="actions"><a class="link" href="https://github.com/Louis-FelixRDC/ctrleat-user-service">Service source {{icon('external')}}</a><a class="link" href="https://github.com/sarah-xq/ctrl-eat/pull/13">My team contribution {{icon('external')}}</a></div>
+</dialog>
+</body>
+</html>

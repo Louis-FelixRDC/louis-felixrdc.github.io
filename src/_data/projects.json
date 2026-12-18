@@ -1,0 +1,20 @@
+[
+  {
+    "id": "rush", "name": "Relic Rush", "icon": "relic",
+    "field": "Browser game", "tech": "JavaScript, Canvas, Web Audio",
+    "repo": "relic-rush", "button": "Watch gameplay",
+    "text": "Dodge sentries, collect nine relics, and escape three rooms. I made the dash both a way to move and the player’s only defense."
+  },
+  {
+    "id": "find", "name": "Find Others", "icon": "pad",
+    "field": "Android and desktop", "tech": "Kotlin, Compose Multiplatform",
+    "repo": "find-others", "button": "Try the directory",
+    "text": "A local directory for gaming friends. Search by game and play style, then undo a removal without mixing up players who share a name."
+  },
+  {
+    "id": "eat", "name": "Ctrl+Eat", "icon": "bowl",
+    "field": "User service", "tech": "C#, ASP.NET Core, React, SQLite",
+    "repo": "ctrleat-user-service", "button": "Explore the API",
+    "text": "My part of a team meal planner lets each person save a daily goal. The API uses the signed-in account to decide whose profile to update."
+  }
+]
