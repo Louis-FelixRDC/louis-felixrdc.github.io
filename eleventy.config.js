@@ -2,6 +2,7 @@ export default function(config) {
   config.addPassthroughCopy("src/media");
   config.addPassthroughCopy("src/style.css");
   config.addPassthroughCopy("src/site.js");
+  config.addPassthroughCopy("src/landscape.js");
   config.addPassthroughCopy("src/.nojekyll");
   const fonts = {
     "@fontsource-variable/dm-sans/files/dm-sans-latin-standard-normal.woff2": "sans.woff2",

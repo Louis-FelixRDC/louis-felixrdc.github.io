@@ -6,8 +6,17 @@ function setMode(night) {
 }
 setMode(root.dataset.theme === 'night');
 $('.theme').addEventListener('click', () => {
-  setMode(root.dataset.theme !== 'night');
-  try { localStorage.setItem('lf-theme', root.dataset.theme); } catch {}
+  const change = () => {
+    setMode(root.dataset.theme !== 'night');
+    try { localStorage.setItem('lf-theme', root.dataset.theme); } catch {}
+  };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches || $('.still').classList.contains('stopped')) {
+    change();
+    return;
+  }
+  const button = $('.theme').getBoundingClientRect();
+  root.style.setProperty('--origin', (button.x + button.width / 2) + 'px ' + (button.y + button.height / 2) + 'px');
+  document.startViewTransition(change);
 });
 
 for (const trigger of document.querySelectorAll('[data-open]')) {
@@ -76,7 +85,7 @@ function renderDirectory() {
       removed.add(player.id);
       last = player;
       renderDirectory();
-      $('#undo').focus({preventScroll:true});
+      $('#undo').focus();
     });
     row.append(text, remove);
     list.append(row);
@@ -88,10 +97,10 @@ function renderDirectory() {
 search.addEventListener('input', renderDirectory);
 $('#undo').addEventListener('click', () => {
   if (last) removed.delete(last.id);
-  last = null; renderDirectory(); search.focus({preventScroll:true});
+  last = null; renderDirectory(); search.focus();
 });
 $('#reset').addEventListener('click', () => {
-  removed.clear(); last = null; search.value = ''; renderDirectory(); search.focus({preventScroll:true});
+  removed.clear(); last = null; search.value = ''; renderDirectory(); search.focus();
 });
 renderDirectory();
 
