@@ -14,6 +14,9 @@ for (const trigger of document.querySelectorAll('[data-open]')) {
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.addEventListener('click', () => {
     const dialog = document.getElementById(trigger.dataset.open);
+    if (dialog.id === 'tour') {
+      $('[data-back] span').textContent = $('#find').open ? 'Back to the directory' : 'Try the directory';
+    }
     dialog.showModal();
     dialog.scrollTop = 0;
     const movie = dialog.querySelector('video');
@@ -23,10 +26,16 @@ for (const trigger of document.querySelectorAll('[data-open]')) {
     }
   });
 }
-for (const dialog of document.querySelectorAll('dialog')) {
-  for (const button of dialog.querySelectorAll('.close,[data-back]')) {
-    button.addEventListener('click', () => dialog.close());
+// The video can open directly from the card or on top of an existing search.
+$('[data-back]').addEventListener('click', () => {
+  $('#tour').close();
+  if (!$('#find').open) {
+    $('#find').showModal();
+    $('#find').scrollTop = 0;
   }
+});
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     const rect = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right ||
