@@ -7,7 +7,7 @@
   <meta name="description" content="Play Relic Rush, search the Find Others directory and explore my Ctrl+Eat user service. Selected software projects by Louis-Félix Rodrigue-Del Castillo.">
   <link rel="icon" href="media/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=lake">
+  <link rel="stylesheet" href="style.css?v=contact">
   <script>try{if(localStorage.getItem('lf-theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
   <script src="site.js?v=lake" defer></script>
   <script src="landscape.js" defer></script>
@@ -28,9 +28,10 @@
 <div class="sky">
 <canvas class="world" width="640" height="292" aria-hidden="true"></canvas>
 <header class="wrap">
- <a href="#top" class="brand"><img width="36" height="36" src="media/mark.svg" alt="">Louis-Félix <span>Rodrigue-Del Castillo</span></a>
+ <a href="#top" class="brand" aria-label="Louis-Félix Rodrigue-Del Castillo, back to top"><img width="36" height="36" src="media/mark.svg" alt="">Louis-Félix <span>Rodrigue-Del Castillo</span></a>
  <nav aria-label="Main">
    <a href="#projects">Projects</a><a href="#about">About</a>
+   <a href="#contact">Contact</a>
    <a href="https://github.com/Louis-FelixRDC" class="profile">GitHub {{icon("external")}}</a>
    <button type="button" class="theme" aria-label="Switch to dark mode">{{icon("moon")}}{{icon("sun")}}</button>
  </nav>
@@ -100,6 +101,13 @@
     <img src="media/island.svg" width="360" height="264" loading="lazy" alt="">
     <img src="media/island-night.svg" width="360" height="264" loading="lazy" alt="">
    </div>
+ </section>
+ <section id="contact" aria-labelledby="contact-title">
+   <div class="contact-heading">
+    <img src="media/envelope.svg" alt="" width="84" height="69">
+    <h2 id="contact-title">Get in touch</h2>
+   </div>
+   <a class="button" href="{{contact.linkedin | escape}}" rel="me">Connect on LinkedIn {{icon('external')}}</a>
  </section>
 </main>
 <canvas class="camp" width="640" height="68" aria-hidden="true"></canvas>

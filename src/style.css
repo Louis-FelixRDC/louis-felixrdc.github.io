@@ -282,6 +282,19 @@ h3{letter-spacing:-.044em;font-weight:780}
   :is(.find,.eat) .picture:hover::after{transform:translate(7%,-16%)}
 }
 
+/* Contact */
+#contact{border-top:1px solid var(--line);margin-top:clamp(44px,5vw,78px);padding:clamp(35px,4vw,60px) 0 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;scroll-margin-top:24px}
+.contact-heading{display:flex;align-items:center;gap:22px}
+.contact-heading img{width:clamp(62px,6vw,84px);image-rendering:pixelated}
+@media(max-width:815px){
+ #contact{flex-direction:column;justify-content:center;text-align:center}
+ .contact-heading{gap:14px}
+}
+@media(max-width:440px){
+ #contact .button{font-size:15px;gap:9px;padding:12px 15px}
+ .contact-heading img{width:56px}
+ .brand{font-size:0;gap:0}
+}
 /* From the last project to the campsite */
 .camp{display:block;width:100%;height:clamp(92px,10.625vw,218px);object-fit:cover;object-position:center bottom;image-rendering:pixelated}
 footer{background:#0c3838;color:#fff7df;font-size:14px}
